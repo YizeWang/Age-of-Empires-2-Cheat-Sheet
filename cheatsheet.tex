@@ -36,10 +36,23 @@
 \newcolumntype{L}{>{\columncolor{white}[0pt][\tabcolsep]}X}
 \newcolumntype{R}{>{\columncolor{white}[\tabcolsep][0pt]}m{10em}}
 \newcolumntype{M}{>{\columncolor{white}[\tabcolsep][0pt]}m{18em}}
+% Build order colour coding by age (after Hera's strategy guide).
+\definecolor{agedark}{HTML}{FAF4D3}   % Dark Age
+\definecolor{ageup}{HTML}{D9E4EE}     % researching the next age
+\definecolor{agefeudal}{HTML}{F5D9D9} % Feudal Age
+\definecolor{agecastle}{HTML}{E6D9F5} % Castle Age
+\newcolumntype{B}{>{\columncolor{white}[0pt][\tabcolsep]\raggedright\arraybackslash}X}
+\newcolumntype{O}{>{\columncolor{white}[\tabcolsep][0pt]\raggedright\arraybackslash}m{8em}}
+\newcommand{\Dk}{\rowcolor{agedark}}
+\newcommand{\Up}{\rowcolor{ageup}}
+\newcommand{\Fe}{\rowcolor{agefeudal}}
+\newcommand{\Ca}{\rowcolor{agecastle}}
+\newcommand{\swatch}[2]{\colorbox{#1}{\strut #2}}
 
 \begin{document}
 \raggedcolumns
 \begin{multicols*}{4}
+	\renewcommand{\arraystretch}{1.05}
 	% ---------- Title ---------- %
 	\begin{mdframed}[style=mystyle]
 		\begin{center}
@@ -55,188 +68,215 @@
 	\scriptsize
 	\bigskip
 
-	% ---------- 25+2 Vils Fast Castle Drop ---------- %
-	\begin{tabularx}{\linewidth}[ht]{@{}LR@{}}
-		\multicolumn{2}{@{}l@{}}{\headbf{25+2 Vils Fast Castle Drop}} \\
-		\mytoprule
-		6 on Sheep                     & \textbf{6S}                   \hlx
-		3 on Wood                      & 6S \textbf{3W}                \hlx
-		1 Lure Boar                    & \textbf{7S} 3W                \hlx
-		Build House then Berry         & 7S \textbf{1B} 3W             \hlx
-		3 on Boar                      & \textbf{10S} 1B 3W            \hlx
-		4 on Berry                     & 10S \textbf{5B} 3W            \hlx
-		3 Boar to Farm                 & \textbf{7S} 5B \textbf{3F} 3W \hlx
-		5 on Wood (Only 1 Lumber Camp) & 7S 5B 3F \textbf{8W}          \hlx
-		2 on Gold                      & 7S 5B 3F 8W \textbf{2G}       \hlx
-		\cmd{Click Feudal Age}         &                               \hlx
-		4 Sheep to Stone               &                               \hlx
-		3 Sheep to Straggler Tree      & 5B 3F 11W 2G \textbf{4St}     \hlx
-		\cmd{Feudal Age at 11:20}      &                               \hlx
-		Build Blacksmith, Market       &                               \hlx
-		2 on Stone                     & 5B 3F 11W 2G \textbf{6St}     \hlx
-		\cmd{Click Castle Age}         &                               \hlx
-		Research Axe, Horse Collar     &                               \hlx
-		\cmd{Castle Age at 14:50}      &                               \hlx
-		6 Stone to Build Castle        &                               \hlx
-		Research Bow Saw               &                               \\
-		\mybottomrule
-	\end{tabularx}
-	\textbf{Recommended}: Spanish, Turks, Mayans, Burgundians, Mongols \\
+	\swatch{agedark}{Dark} \swatch{ageup}{Aging Up} \swatch{agefeudal}{Feudal} \swatch{agecastle}{Castle}
 	\spacebtwtables
 
-	% ---------- 19 Vils + 3 Fishing Ships on Hybrid ---------- %
-	\begin{tabularx}{\linewidth}[ht]{@{}LR@{}}
+	% ---------- 19 Vils 1-Range Archers ---------- %
+	\begin{tabularx}{\linewidth}[ht]{@{}BO@{}}
+		\multicolumn{2}{@{}l@{}}{\headbf{19 Vils 1-Range Archers}} \\
+		\mytoprule
+		\Dk{} 6 on Sheep                        & \textbf{6S} \hlx
+		\Dk{} 3 on Wood                         & 6S \textbf{3W} \hlx
+		\Dk{} 1 Lure Boar                       & \textbf{7S} 3W \hlx
+		\Dk{} House, then Mill on Berries       & 7S \textbf{1B} 3W \hlx
+		\Dk{} Scout Lures Deer (Rec.)           &  \hlx
+		\Dk{} 6 on Hunt, Grab 2nd Boar          & \textbf{13S} 1B 3W \hlx
+		\Dk{} 2 on Wood                         & 13S 1B \textbf{5W} \hlx
+		\Dk{} Research Loom                     &  \hlx
+		\Dk{} \cmd{Click Feudal Age}            &  \hlx
+		\Up{} 5 Sheep to 2nd Lumber Camp        & \textbf{8S} 1B \textbf{10W} \hlx
+		\Up{} 2 Sheep to Straggler Trees        & \textbf{6S} 1B \textbf{12W} \hlx
+		\Up{} 1: House, Barracks, Food          &  \hlx
+		\Up{} 2 Sheep to Gold                   & \textbf{4S} 1B 12W \textbf{2G} \hlx
+		\Fe{} \cmd{Feudal Age at 9:15}          &  \hlx
+		\Fe{} Double-Bit Axe (No Collar)        &  \hlx
+		\Fe{} Build Range, Archers ASAP         &  \hlx
+		\Fe{} 2 on Gold                         & 4S 1B 12W \textbf{4G} \hlx
+		\Fe{} Blacksmith, then Fletching        &  \hlx
+		\Fe{} [Opt.] 1-4 Spears vs Scouts       &  \hlx
+		\Fe{} 4 Sheep to Berries                & \textbf{5B} 12W 4G \hlx
+		\Fe{} Farms when Wood Allows            &  \hlx
+		\Fe{} 2-3 Vils Wall (Houses, Palisades) &  \\
+		\mybottomrule
+	\end{tabularx}
+	\textbf{Recommended}: Britons, Mayans, Ethiopians, Tatars, Vikings \\
+	\spacebtwtables
+
+	% ---------- 19 Vils + 3 Fishing Ships ---------- %
+	\begin{tabularx}{\linewidth}[ht]{@{}BO@{}}
 		\multicolumn{2}{@{}l@{}}{\headbf{19 Vils + 3 Fishing Ships}} \\
 		\mytoprule
-		6 on Sheep                        & \textbf{6S}                     \hlx
-		5 on Wood                         & 6S \textbf{5W}                  \hlx
-		1 Lure Boar                       & \textbf{7S} 5W                  \hlx
-		Build House then Dock then Fish   & 7S \textbf{1Fish} 5W            \hlx
-		Make 3 Fishing Ships              &                                 \hlx
-		6 on Boar                         & \textbf{13S} 1Fish 5W           \hlx
-		Research Loom                     &                                 \hlx
-		\cmd{Click Feudal Age}            &                                 \hlx
-		7 Sheep to Wood (2nd Lumber Camp) & \textbf{6S} 1Fish \textbf{12W}  \\
+		\Dk{} 6 on Sheep                          & \textbf{6S} \hlx
+		\Dk{} 5 on Wood                           & 6S \textbf{5W} \hlx
+		\Dk{} 1 Lure Boar                         & \textbf{7S} 5W \hlx
+		\Dk{} House, Dock, then Shore Fish        & 7S \textbf{1Fish} 5W \hlx
+		\Dk{} 1 on Boar under TC                  & \textbf{8S} 1Fish 5W \hlx
+		\Dk{} 1 Lure 2nd Boar                     & \textbf{9S} 1Fish 5W \hlx
+		\Dk{} 3 Fishing Ships (House after 1st)   &  \hlx
+		\Dk{} 4 on Food under TC                  & \textbf{13S} 1Fish 5W \hlx
+		\Dk{} Research Loom                       &  \hlx
+		\Dk{} \cmd{Click Feudal Age (Lands 9:15)} &  \hlx
+		\Up{} 7 Sheep to 2nd Lumber Camp          & \textbf{6S} 1Fish \textbf{12W} \\
 		\mybottomrule
 	\end{tabularx}
 	\textbf{Recommended}: Italians, Japanese, Vikings, Lithuanians, Malians \\
 	\columnbreak
 
-	% ---------- 25 Vils Fast Castle Light Cav Relic Control ---------- %
-	\begin{tabularx}{\linewidth}[ht]{@{}LR@{}}
-		\multicolumn{2}{@{}l@{}}{\headbf{25 Vils FC Scout for Relic}} \\
+	% ---------- 25+2 Vils Fast Castle Drop ---------- %
+	\begin{tabularx}{\linewidth}[ht]{@{}BO@{}}
+		\multicolumn{2}{@{}l@{}}{\headbf{25+2 Vils Fast Castle Drop}} \\
 		\mytoprule
-		6 on Sheep                     & \textbf{6S}                     \hlx
-		3 on Wood                      & 6S \textbf{3W}                  \hlx
-		1 Lure Boar                    & \textbf{7S} 3W                  \hlx
-		Build House then Berry         & 7S \textbf{1B} 3W               \hlx
-		3 on Boar                      & \textbf{10S} 1B 3W              \hlx
-		4 on Berry                     & 10S \textbf{5B} 3W              \hlx
-		5 on Wood (Only 1 Lumber Camp) & 10S 5B \textbf{8W}              \hlx
-		3 Boar to Farm                 & \textbf{7S} 5B \textbf{3F} 8W   \hlx
-		Build House                    &                                 \hlx
-		2 on Gold                      & 7S 5B 3F 8W \textbf{2G}         \hlx
-		\cmd{Click Feudal Age}         &                                 \hlx
-		All Sheep to TC Wood           & 5B 3F \textbf{8+7W} \textbf{2G} \hlx
-        Build Barracks                 & 5B 3F \textbf{8+6W} \textbf{2G} \hlx
-		\cmd{Feudal Age at 11:20}      &                                 \hlx
-		Build Stable, Market           & 5B 3F \textbf{8+3W} \textbf{2G} \hlx
-		2 on Wood                      & 5B 3F \textbf{10+3W} 2G         \hlx
-		\cmd{Click Castle Age}         &                                 \hlx
-		Research Axe, Horse Collar     &                                 \hlx
-		Seed Farms                     &                                 \hlx
-		Make 2-3 Scouts                &                                 \hlx
-		\cmd{Castle Age at 14:50}      &                                 \hlx
-		Build Monastery                &                                 \hlx
-		Research Bow Saw               &                                 \\
+		\Dk{} 6 on Sheep                     & \textbf{6S} \hlx
+		\Dk{} 3 on Wood                      & 6S \textbf{3W} \hlx
+		\Dk{} 1 Lure Boar                    & \textbf{7S} 3W \hlx
+		\Dk{} House, then Mill on Berries    & 7S \textbf{1B} 3W \hlx
+		\Dk{} Scout Lures Deer (Highly Rec.) &  \hlx
+		\Dk{} 3 on Hunt, Grab 2nd Boar       & \textbf{10S} 1B 3W \hlx
+		\Dk{} 4 on Berries                   & 10S \textbf{5B} 3W \hlx
+		\Dk{} Seed 3 Farms with Hunt Vils    & \textbf{7S} 5B \textbf{3F} 3W \hlx
+		\Dk{} 5 on Wood (1 Lumber Camp)      & 7S 5B 3F \textbf{8W} \hlx
+		\Dk{} 2 on Gold                      & 7S 5B 3F 8W \textbf{2G} \hlx
+		\Dk{} \cmd{Click Feudal Age}         &  \hlx
+		\Up{} Sheep Out: 4 to Stone          & \textbf{3S} 5B 3F 8W 2G \textbf{4St} \hlx
+		\Up{} Other 3 to Straggler Trees     & 5B 3F \textbf{8+3W} 2G 4St \hlx
+		\Fe{} \cmd{Feudal Age at 11:20}      &  \hlx
+		\Fe{} 1 Builds Blacksmith            &  \hlx
+		\Fe{} 2 Stragglers Build Market      &  \hlx
+		\Fe{} 2 on Stone                     & 5B 3F 8+3W 2G \textbf{6St} \hlx
+		\Fe{} \cmd{Click Castle Age}         &  \hlx
+		\Up{} Research Double-Bit Axe        &  \hlx
+		\Up{} Research Horse Collar          &  \hlx
+		\Ca{} \cmd{Castle Age at 14:50}      &  \hlx
+		\Ca{} Stone Vils Drop the Castle     &  \hlx
+		\Ca{} Research Bow Saw               &  \hlx
+		\Ca{} Idle Berry Vils as Needed      &  \\
 		\mybottomrule
 	\end{tabularx}
+	\textbf{Recommended}: Spanish, Turks, Mayans, Burgundians, Mongols \\
 	\spacebtwtables
 
 	% ---------- 17 Vils Teuton Tower Rush ---------- %
-    \begin{tabularx}{\linewidth}[ht]{@{}LR@{}}
-    	\multicolumn{2}{@{}l@{}}{\headbf{17 Vils Teuton Tower Rush}} \\
-    	\mytoprule
-    	6 on Sheep                        & \textbf{6S}                              \hlx
-    	2 on Wood                         & 6S \textbf{2W}                           \hlx
-    	1 Lure Boar                       & \textbf{7S} 2W                           \hlx
-    	1 on Sheep                        & \textbf{8S} 2W                           \hlx
-    	Build House then Berry            & 8S \textbf{1B} 2W                        \hlx
-    	1 Lure Boar                       & \textbf{9S} 1B 2W                        \hlx
-    	5 on Sheep                        & \textbf{14S} 1B 2W                       \hlx
-    	Research Loom                     &                                          \hlx
-    	\cmd{Click Feudal Age}            &                                          \hlx
-    	1 Sheep to Wood, 2 Sheep to Stone & \textbf{11S} 1B \textbf{3W} \textbf{2St} \hlx
-    	Send 10 Vils Forward              & \textbf{1S} 1B 3W 2St                    \hlx
-    	\cmd{Feudal Age at 8:25}          &                                          \hlx
-    	3 to Stone                        & 1S 1B 3W \textbf{5St}                    \hlx
-    	Next Vils to Food                 &                                          \\
-    	\mybottomrule
-    \end{tabularx}
-    \textbf{Next Steps}: 2 stable knights / castle drop / siege weapons \& monks
-	\columnbreak
-
-	% ---------- 23 Vils Fast Castle Boom ---------- %
-	\begin{tabularx}{\linewidth}[ht]{@{}LR@{}}
-		\multicolumn{2}{@{}l@{}}{\headbf{23 Vils Fast Castle Boom}} \\
+	\begin{tabularx}{\linewidth}[ht]{@{}BO@{}}
+		\multicolumn{2}{@{}l@{}}{\headbf{17 Vils Teuton Tower Rush}} \\
 		\mytoprule
-		6 on Sheep                     & \textbf{6S}                   \hlx
-		3 on Wood                      & 6S \textbf{3W}                \hlx
-		1 Lure Boar                    & \textbf{7S} 3W                \hlx
-		Build House then Berry         & 7S \textbf{1B} 3W             \hlx
-		2 on Boar                      & \textbf{9S} 1B 3W             \hlx
-		4 on Berry                     & 9S \textbf{5B} 3W             \hlx
-		4 on Wood (Only 1 Lumber Camp) & 9S 5B \textbf{7W}             \hlx
-		4 Boar to Farm                 & \textbf{5S} 5B \textbf{4F} 7W \hlx
-		Build House                    &                               \hlx
-		2 on Gold                      & 5S 5B 4F 7W \textbf{2G}       \hlx
-		\cmd{Click Feudal Age}         &                               \hlx
-		Build House                    &                               \hlx
-		\cmd{Feudal Age at 10:30}      &                               \hlx
-		Build Blacksmith, Market       & \textbf{2S} 5B 4F 7W 2G       \hlx
-		2 on Wood                      & 2S 5B 4F \textbf{9W} 2G       \hlx
-		3 Builders to Wood             & 2S 5B 4F \textbf{12W} 2G      \hlx
-		\cmd{Click Castle Age}         &                               \hlx
-		Research Axe, Horse Collar     &                               \hlx
-		2 Sheep to Farm                & 5B \textbf{6F} 12W 2G         \hlx
-		\cmd{Castle Age at 14:00}      &                               \hlx
-		Build 2 Town Centers           &                               \hlx
-		Research Bow Saw               &                               \hlx
-		$\uparrow$ 18 on Farm          &                               \hlx
-		Research Wheelbarrow           &                               \\
+		\Dk{} 6 on Sheep                  & \textbf{6S} \hlx
+		\Dk{} 2 on Wood                   & 6S \textbf{2W} \hlx
+		\Dk{} 1 Lure Boar                 & \textbf{7S} 2W \hlx
+		\Dk{} 1 on Sheep                  & \textbf{8S} 2W \hlx
+		\Dk{} Build House then Berry      & 8S \textbf{1B} 2W \hlx
+		\Dk{} 1 Lure Boar                 & \textbf{9S} 1B 2W \hlx
+		\Dk{} 5 on Sheep                  & \textbf{14S} 1B 2W \hlx
+		\Dk{} Research Loom               &  \hlx
+		\Dk{} \cmd{Click Feudal Age}      &  \hlx
+		\Up{} 1 Sheep to Wood, 2 to Stone & \textbf{11S} 1B \textbf{3W} \textbf{2St} \hlx
+		\Up{} Send 10 Vils Forward        & \textbf{1S} 1B 3W 2St \hlx
+		\Fe{} \cmd{Feudal Age at 8:25}    &  \hlx
+		\Fe{} 3 to Stone                  & 1S 1B 3W \textbf{5St} \hlx
+		\Fe{} Next Vils to Food           &  \\
 		\mybottomrule
 	\end{tabularx}
-	\textbf{Recommended}: Burgundians, Bohemians, Portuguese, Bengalis, Poles \\
+	\textbf{Next Steps}: 2 stable knights / castle drop / siege weapons \& monks \\
+	\columnbreak
+
+	% ---------- 25+2 Vils FC Relic Control ---------- %
+	\begin{tabularx}{\linewidth}[ht]{@{}BO@{}}
+		\multicolumn{2}{@{}l@{}}{\headbf{25+2 Vils FC Relic Control}} \\
+		\mytoprule
+		\Dk{} 6 on Sheep                       & \textbf{6S} \hlx
+		\Dk{} 3 on Wood                        & 6S \textbf{3W} \hlx
+		\Dk{} 1 Lure Boar                      & \textbf{7S} 3W \hlx
+		\Dk{} House, then Mill on Berries      & 7S \textbf{1B} 3W \hlx
+		\Dk{} Scout Lures 3 Deer (Highly Rec.) &  \hlx
+		\Dk{} 3 on Hunt, Grab 2nd Boar         & \textbf{10S} 1B 3W \hlx
+		\Dk{} 4 on Berries, Build House        & 10S \textbf{5B} 3W \hlx
+		\Dk{} Seed 3 Farms when Boars Run Out  & \textbf{7S} 5B \textbf{3F} 3W \hlx
+		\Dk{} 5 on Wood (1 Lumber Camp)        & 7S 5B 3F \textbf{8W} \hlx
+		\Dk{} 2 on Gold                        & 7S 5B 3F 8W \textbf{2G} \hlx
+		\Dk{} \cmd{Click Feudal Age}           &  \hlx
+		\Up{} TC Food Out: to Stragglers       & 5B 3F \textbf{8+7W} 2G \hlx
+		\Up{} Build Barracks                   &  \hlx
+		\Fe{} \cmd{Feudal Age at 11:20}        &  \hlx
+		\Fe{} 2 Build Stable                   &  \hlx
+		\Fe{} 2 Build Market                   &  \hlx
+		\Fe{} 2 on Wood (1 Lumber Camp)        & 5B 3F \textbf{10+3W} 2G \hlx
+		\Fe{} \cmd{Click Castle Age}           &  \hlx
+		\Up{} Research Double-Bit Axe          &  \hlx
+		\Up{} Research Horse Collar            &  \hlx
+		\Up{} 4 Builders Back to Stragglers    & 5B 3F \textbf{10+7W} 2G \hlx
+		\Up{} More Farms after Horse Collar    &  \hlx
+		\Up{} Make 2-3 More Scouts             &  \hlx
+		\Ca{} \cmd{Castle Age at 14:50}        &  \hlx
+		\Ca{} Build Monastery Right Away       &  \hlx
+		\Ca{} Research Bow Saw                 &  \hlx
+		\Ca{} Make a TC when Affordable        &  \hlx
+		\Ca{} [Opt.] Light Cav if Contested    &  \\
+		\mybottomrule
+	\end{tabularx}
 	\spacebtwtables
 
-	% ---------- 18 Vils 1-Stable Scout Rush ---------- %
-	\begin{tabularx}{\linewidth}[ht]{@{}LR@{}}
-		\multicolumn{2}{@{}l@{}}{\headbf{18 Vils 1-Stable Scout Rush}} \\
+	% ---------- 18 Vils 1-Stable Scouts ---------- %
+	\begin{tabularx}{\linewidth}[ht]{@{}BO@{}}
+		\multicolumn{2}{@{}l@{}}{\headbf{18 Vils 1-Stable Scouts}} \\
 		\mytoprule
-		6 on Sheep                        & \textbf{6S}                         \hlx
-		2 on Wood                         & 6S \textbf{2W}                      \hlx
-		1 Lure Boar                       & \textbf{7S} 2W                      \hlx
-		Build House then Berry            & 7S \textbf{1B} 2W                   \hlx
-		6 on Bore                         & \textbf{13S} 1B 2W                  \hlx
-		2 on Wood                         & 13S 1B \textbf{4W}                  \hlx
-		Research Loom                     &                                     \hlx
-		\cmd{Click Feudal Age}            &                                     \hlx
-		5 Sheep to Wood, 4 Sheep to Berry & \textbf{4S} \textbf{5B} \textbf{9W} \hlx
-		1 Sheep to Build Barracks         & \textbf{3S} 5B 9W                   \hlx
-		\cmd{Feudal Age at 8:50}          &                                     \hlx
-		1 Sheep to Build Stable           & \textbf{2S} 5B 9W                   \hlx
-		Research Axe, Horse Collar        &                                     \hlx
-		Wall around Base                  &                                     \\
+		\Dk{} 6 on Sheep                       & \textbf{6S} \hlx
+		\Dk{} 2 on Wood                        & 6S \textbf{2W} \hlx
+		\Dk{} 1 Lure Boar                      & \textbf{7S} 2W \hlx
+		\Dk{} House, then Mill on Berries      & 7S \textbf{1B} 2W \hlx
+		\Dk{} Scout Lures Deer (Rec.)          &  \hlx
+		\Dk{} 6 on Hunt, Grab 2nd Boar         & \textbf{13S} 1B 2W \hlx
+		\Dk{} 2 on Wood                        & 13S 1B \textbf{4W} \hlx
+		\Dk{} Research Loom                    &  \hlx
+		\Dk{} \cmd{Click Feudal Age}           &  \hlx
+		\Up{} 4 Sheep to Wood (or 5, New Camp) & \textbf{9S} 1B \textbf{8W} \hlx
+		\Up{} 4 Sheep to Berries               & \textbf{5S} \textbf{5B} 8W \hlx
+		\Up{} 1 Sheep: Barracks (60\% Up)      & \textbf{4S} 5B 8W \hlx
+		\Fe{} \cmd{Feudal Age at 8:50}         &  \hlx
+		\Fe{} 2 Sheep Build Stable             & \textbf{2S} 5B 8W \hlx
+		\Fe{} Research Double-Bit Axe          &  \hlx
+		\Fe{} Research Horse Collar            &  \hlx
+		\Fe{} Stable Builders Wall Sides       &  \hlx
+		\Fe{} Seed Farms with Extra Wood       &  \hlx
+		\Fe{} Keep Making Scouts               &  \hlx
+		\Fe{} [Opt.] 1-4 Spears vs Scouts      &  \\
 		\mybottomrule
 	\end{tabularx}
 	\textbf{Recommended}: Franks, Huns, Lithuanians, Magyars, Malians \\
 	\columnbreak
 
-	% ---------- 19 Vils 1-Range Archers ---------- %
-	\begin{tabularx}{\linewidth}[ht]{@{}LR@{}}
-		\multicolumn{2}{@{}l@{}}{\headbf{19 Vils 1-Range Archers}} \\
+	% ---------- 23+2 Vils Fast Castle Boom ---------- %
+	\begin{tabularx}{\linewidth}[ht]{@{}BO@{}}
+		\multicolumn{2}{@{}l@{}}{\headbf{23+2 Vils Fast Castle Boom}} \\
 		\mytoprule
-		6 on Sheep                        & \textbf{6S}                     \hlx
-		3 on Wood                         & 6S \textbf{3W}                  \hlx
-		1 Lure Boar                       & \textbf{7S} 3W                  \hlx
-		Build House then Berry            & 7S \textbf{1B} 3W               \hlx
-		6 on Boar                         & \textbf{13S} 1B 3W              \hlx
-		2 on Wood                         & 13S 1B \textbf{5W}              \hlx
-		Research Loom                     &                                 \hlx
-		\cmd{Click Feudal Age}            &                                 \hlx
-		5 Sheep to Wood (2nd Lumber Camp) & \textbf{8S} 1B \textbf{10W}     \hlx
-		2 Sheep to 2 TC Wood              & \textbf{6S} 1B \textbf{12W}     \hlx
-		2 Sheep to Gold                   & \textbf{4S} 1B 12W \textbf{2G}  \hlx
-		1 Sheep to House and Barracks     &                                 \hlx
-		\cmd{Feudal Age at 9:15}          &                                 \hlx
-		Research Axe                      &                                 \hlx
-        Build Range                       &                                 \hlx
-		2 to Gold                         & \textbf{4S} 1B 12W \textbf{4G}  \hlx
-		Build Blacksmith                  &                                 \hlx
-		4 Sheep to Berry                  & \textbf{5B} 12W \textbf{4G}     \\
+		\Dk{} 6 on Sheep                       & \textbf{6S} \hlx
+		\Dk{} 3 on Wood                        & 6S \textbf{3W} \hlx
+		\Dk{} 1 Lure Boar                      & \textbf{7S} 3W \hlx
+		\Dk{} House, then Mill on Berries      & 7S \textbf{1B} 3W \hlx
+		\Dk{} Scout Lures 3 Deer (Highly Rec.) &  \hlx
+		\Dk{} 2 on Hunt, Grab 2nd Boar         & \textbf{9S} 1B 3W \hlx
+		\Dk{} 4 on Berries                     & 9S \textbf{5B} 3W \hlx
+		\Dk{} Seed 4 Farms when Boars Run Out  & \textbf{5S} 5B \textbf{4F} 3W \hlx
+		\Dk{} 4 on Wood (1 Lumber Camp)        & 5S 5B 4F \textbf{7W} \hlx
+		\Dk{} 2 on Gold                        & 5S 5B 4F 7W \textbf{2G} \hlx
+		\Dk{} \cmd{Click Feudal Age}           &  \hlx
+		\Up{} TC Food Out: to Stragglers       & 5B 4F \textbf{7+5W} 2G \hlx
+		\Fe{} \cmd{Feudal Age at 10:30}        &  \hlx
+		\Fe{} 1 Builds Blacksmith              &  \hlx
+		\Fe{} 2 Stragglers Build Market        &  \hlx
+		\Fe{} 2 on Wood (1 Lumber Camp)        & 5B 4F \textbf{9+5W} 2G \hlx
+		\Fe{} \cmd{Click Castle Age}           &  \hlx
+		\Up{} Research Double-Bit Axe          &  \hlx
+		\Up{} Research Horse Collar            &  \hlx
+		\Up{} 1 Straggler to Lumber Camp       &  \hlx
+		\Up{} Stragglers Seed Farms            & 5B \textbf{9F} \textbf{9W} 2G \hlx
+		\Ca{} \cmd{Castle Age at 14:00}        &  \hlx
+		\Ca{} TC on a Far Woodline             &  \hlx
+		\Ca{} Research Bow Saw                 &  \hlx
+		\Ca{} 2nd TC on Gold or Stone          &  \hlx
+		\Ca{} Market: Buy Food/Wood            &  \hlx
+		\Ca{} [Opt.] Heavy Plow                &  \\
 		\mybottomrule
 	\end{tabularx}
-	\textbf{Recommended}: Britons, Mayans, Ethiopians, Tatars, Vikings \\
+	\textbf{Recommended}: Burgundians, Poles, Bohemians, Portuguese, Bengalis \\
 \end{multicols*}
 \newpage
 
